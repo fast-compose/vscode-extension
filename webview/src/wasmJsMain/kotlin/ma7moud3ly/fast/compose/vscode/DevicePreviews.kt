@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
@@ -80,7 +81,8 @@ import ma7moud3ly.fast.compose.ui.previews
  * Every preview of [code]'s file ([previews]): one per `@Preview`, per `@Preview` of a multi-preview annotation such
  * as `@PreviewLightDark`, and per value of a `@PreviewParameter` provider. Empty while the file doesn't parse; read
  * again when the files it uses are loaded, since annotation classes and providers may be declared there. If reading
- * them fails, each `@Preview` function gets one preview with default settings.
+ * them fails, each `@Preview` function gets one preview with default settings. Failing providers and invalid preview
+ * arguments are logged in [ComposeCode.logs].
  */
 @Composable
 fun rememberPreviews(code: ComposeCode, registry: Registry): List<PreviewEntry> {
@@ -88,7 +90,8 @@ fun rememberPreviews(code: ComposeCode, registry: Registry): List<PreviewEntry> 
     val dependencies = code.dependencies
     return remember(program, dependencies, registry) {
         if (program == null) return@remember emptyList()
-        runCatching { Interpreter(program, registry, dependencies = dependencies).previews(program) }.getOrElse {
+        val reader = Interpreter(program, registry, onError = { code.logError(it) }, dependencies = dependencies)
+        runCatching { reader.previews(program) }.getOrElse {
             program.previews.map { (function, _) -> PreviewEntry(function, PreviewConfig(name = function.name)) }
         }
     }
@@ -361,6 +364,7 @@ private fun BarButton(
 }
 
 /** An [icon] button of the bar, with [label] as its tooltip on hover. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun IconBarButton(icon: ImageVector, label: String, onClick: () -> Unit) {
     TooltipBox(

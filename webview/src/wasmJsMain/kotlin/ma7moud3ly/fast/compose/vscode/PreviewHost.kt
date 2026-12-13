@@ -52,6 +52,7 @@ internal class PreviewHost(private val state: PreviewState) {
                 state.device = PreviewDevice.entries.find { it.name == message.device } ?: PreviewDevice.Phone
                 state.zoom = message.zoom?.toDouble()?.toFloat()
                 state.showLogs = message.logs?.toBoolean() == true
+                state.extensionVersion = message.extensionVersion
             }
 
             "modules" -> {

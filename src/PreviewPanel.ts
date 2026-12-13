@@ -210,6 +210,7 @@ export class PreviewPanel {
             device: this.context.workspaceState.get<string>(DEVICE_KEY) ?? null,
             zoom: this.context.workspaceState.get<number>(ZOOM_KEY) ?? null,
             logs: this.context.workspaceState.get<boolean>(LOGS_KEY) ?? false,
+            extensionVersion: this.context.extension.packageJSON.version,
         });
         if (this.crash !== undefined) this.post({ type: "crash", text: this.crash });
         this.post({ type: "modules", paths: modulesText(await this.modules) });

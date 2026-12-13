@@ -3,6 +3,7 @@ package ma7moud3ly.fast.compose.vscode
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -37,6 +38,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.pow
 import kotlin.math.roundToInt
+import ma7moud3ly.fast.compose.FastComposeInfo
 import ma7moud3ly.fast.compose.bindings.resources.ResourceProvider
 import ma7moud3ly.fast.compose.interpreter.SourceProvider
 import ma7moud3ly.fast.compose.ui.rememberComposeCode
@@ -52,6 +54,9 @@ class PreviewState(isDark: Boolean) {
         private set
     var text: String by mutableStateOf("")
     var isDark: Boolean by mutableStateOf(isDark)
+
+    /** The extension's version, from the extension's `settings`; null until it arrives. */
+    var extensionVersion: String? by mutableStateOf(null)
 
     /** Images and strings for `R` and `Res`, from the file's module and the workspace's other modules. */
     var resources: ResourceProvider by mutableStateOf(ResourceProvider.Empty)
@@ -130,7 +135,18 @@ fun PreviewContent(state: PreviewState, onOpen: (file: String?, line: Int) -> Un
         Surface(Modifier.fillMaxSize()) {
             val path = state.path
             if (path == null) {
-                Message("Open a Kotlin file with @Preview functions", Modifier.fillMaxSize())
+                Column(
+                    Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text("Open a Kotlin file with @Preview functions", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        versionsLabel(state.extensionVersion ?: "unknown"),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             } else {
                 key(path, state.generation) {
                     when (state.hasPreviews) {
@@ -243,3 +259,7 @@ internal fun Message(text: String, modifier: Modifier) {
         Text(text, style = MaterialTheme.typography.bodyMedium)
     }
 }
+
+/** The engine and extension versions, e.g. "Fast Compose 0.4.1 · Extension 0.4.0". */
+private fun versionsLabel(extensionVersion: String) =
+    "Fast Compose ${FastComposeInfo.VERSION} · Extension $extensionVersion"
