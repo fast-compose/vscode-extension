@@ -51,8 +51,9 @@ bar, or run **Fast Compose: Open Preview to the Side** from the Command Palette.
     (1920 × 1080 dp).
   - **Logs** shows or hides the logs pane, and counts its lines, in red when there are errors.
   - **Refresh** (icon) rebuilds the preview, reading the file, the files it uses and its resources again.
-  - **Report Issue** (icon) opens a new GitHub issue for the Fast Compose engine (rendering, unsupported APIs,
-    errors) or the extension, prefilled with the extension, engine, VS Code and OS versions. No code is sent.
+  - **Report Issue** (icon) shows the Fast Compose and extension versions, and opens a new GitHub issue for the Fast
+    Compose engine (rendering, unsupported APIs, errors) or the extension, prefilled with the extension, engine, VS
+    Code and OS versions. No code is sent. The same versions show under the message when no file is open.
   - **Zoom**: − and +, and a menu with Fit (default), 50 %, 75 %, 100 % and 150 %; Ctrl + mouse wheel also zooms.
   - Device, zoom and whether the logs are shown are saved per workspace. In a narrow panel the device's size is left
     out.

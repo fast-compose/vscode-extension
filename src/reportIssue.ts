@@ -3,9 +3,9 @@ import * as vscode from "vscode";
 import { PreviewPanel } from "./PreviewPanel";
 
 /**
- * Opens a new GitHub issue for the Fast Compose engine or this extension, picked from a list, prefilled with a template
- * and the extension, engine, VS Code and OS versions. No code or file contents are sent; the reporter adds what they
- * choose.
+ * Opens a new GitHub issue for the Fast Compose engine or this extension, picked from a list that shows the engine and
+ * extension versions, prefilled with a template and the extension, engine, VS Code and OS versions. No code or file
+ * contents are sent; the reporter adds what they choose.
  */
 export async function reportIssue(context: vscode.ExtensionContext): Promise<void> {
     const picked = await vscode.window.showQuickPick(
@@ -21,7 +21,12 @@ export async function reportIssue(context: vscode.ExtensionContext): Promise<voi
                 repository: "vscode-extension",
             },
         ],
-        { title: "Report Issue" },
+        {
+            title: "Report Issue",
+            placeHolder:
+                `Fast Compose ${PreviewPanel.engineVersion ?? "unknown"} · ` +
+                `Extension ${context.extension.packageJSON.version}`,
+        },
     );
     if (!picked) return;
     const url = `https://github.com/fast-compose/${picked.repository}/issues/new`;

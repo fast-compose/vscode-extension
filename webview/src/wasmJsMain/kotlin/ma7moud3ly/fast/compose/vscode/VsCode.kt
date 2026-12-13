@@ -25,6 +25,9 @@ internal external interface HostMessage : JsAny {
     /** Whether the logs are shown (`settings`). */
     val logs: JsBoolean?
 
+    /** The extension's version, e.g. `0.4.0` (`settings`). */
+    val extensionVersion: String?
+
     /**
      * Lines separated by `\n`: changed files (`changed`), or modules (`modules`), each a module folder followed by the
      * folders of the modules it depends on, separated by tabs.
