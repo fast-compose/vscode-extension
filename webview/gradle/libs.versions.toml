@@ -3,7 +3,7 @@
 kotlin = "2.5.0"
 composeMultiplatform = "1.13.0"
 #common
-fastCompose = "0.4.0"
+fastCompose = "0.4.1"
 material3 = "1.13.0"
 coil = "3.7.0"
 

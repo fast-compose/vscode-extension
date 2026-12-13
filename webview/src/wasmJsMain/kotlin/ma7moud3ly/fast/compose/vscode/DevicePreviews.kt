@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
@@ -363,6 +364,7 @@ private fun BarButton(
 }
 
 /** An [icon] button of the bar, with [label] as its tooltip on hover. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun IconBarButton(icon: ImageVector, label: String, onClick: () -> Unit) {
     TooltipBox(
